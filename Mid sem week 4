@@ -1,0 +1,52 @@
+Save Student to File
+
+void saveStudents(vector<Student>& students) {
+    ofstream file("students.txt");
+
+    for (int i = 0; i < students.size(); i++) {
+        file << students[i].indexNumber << ","
+             << students[i].name << ","
+             << students[i].status << endl;
+    }
+
+    file.close();
+    cout << "Student data saved successfully!\n";
+}
+
+Load Students From File
+
+void loadStudents(vector<Student>& students) {
+    ifstream file("students.txt");
+
+    if (!file) {
+        cout << "No previous records found.\n";
+        return;
+    }
+
+    string index, name, status;
+
+    while (getline(file, index, ',')) {
+        getline(file, name, ',');
+        getline(file, status);
+
+        Student s(index, name);
+        s.status = status;
+        students.push_back(s);
+    }
+
+    file.close();
+}
+
+Save Students Session To File
+
+void saveSession(vector<Student>& students, string filename) {
+    ofstream file(filename);
+
+    for (int i = 0; i < students.size(); i++) {
+        file << students[i].indexNumber << ","
+             << students[i].name << ","
+             << students[i].status << endl;
+    }
+
+    file.close();
+}
